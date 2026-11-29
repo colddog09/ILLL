@@ -7,6 +7,7 @@
 ![PWA](https://img.shields.io/badge/PWA-supported-6c63ff?style=flat-square)
 ![Vercel](https://img.shields.io/badge/Deployed-Vercel-000?style=flat-square&logo=vercel)
 ![Supabase](https://img.shields.io/badge/DB-Supabase-3ECF8E?style=flat-square&logo=supabase)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
 ---
 
@@ -64,45 +65,65 @@
 
 ---
 
-## 파일 구조
+## 로컬에서 실행하기
 
-```
-오일추/
-├── index.html          # 메인 앱 UI
-├── landing.html        # 랜딩 페이지
-├── style.css           # 전체 스타일
-├── state.js            # 상태 관리 + Supabase 연동
-├── auth.js             # Supabase 인증 + 로그인 UI
-├── render.js           # 렌더링
-├── events.js           # 이벤트 핸들러
-├── drag.js             # 드래그 앤 드롭
-├── modals.js           # 모달 UI (설정·테마·D-Day 등)
-├── groups.js           # 그룹 일정 공유
-├── timetable.js        # 모바일 시간표 탭
-├── gcal/
-│   └── gcal.js         # Google Calendar 연동
-├── deadline.js         # 기한 설정 UI
-├── push.js             # 푸시 알림
-├── utils.js            # 공통 유틸리티
-├── sw.js               # Service Worker
-├── manifest.json       # PWA 설정
-├── groups-schema.sql   # 그룹 기능 DB 스키마
-├── api/
-│   ├── config.js       # 런타임 설정 엔드포인트
-│   ├── gcal-callback.js
-│   ├── gcal-token.js   # Google Calendar 토큰 갱신
-│   ├── push-subscribe.js
-│   └── push-notify.js
-├── terms.html          # 이용약관
-├── privacy.html        # 개인정보처리방침
-└── README.md
+1. [Supabase](https://supabase.com) 프로젝트를 만들고 SQL Editor에서 `user-states-schema.sql`, `groups-schema.sql`, `groups-schema-v2.sql`을 실행
+2. Supabase Authentication에서 Google 로그인 활성화
+3. `.env.example`을 `.env.local`로 복사하고 값 입력 (Supabase 값만 있어도 기본 기능 동작)
+4. 실행
+
+```bash
+npm i -g vercel
+cd api && npm install && cd ..
+vercel dev
 ```
 
 ---
 
-## 저작권
+## 파일 구조
 
-© 2026 colddog09. All Rights Reserved.
+```
+ILLL/
+├── index.html            # 메인 앱 UI
+├── landing.html          # 랜딩 페이지
+├── homepage.html         # 소개 페이지
+├── shop.html             # 테마 상점
+├── css/                  # 기능별 스타일 (01~07)
+├── state.js              # 상태 관리 + Supabase 연동
+├── auth.js               # Supabase 인증 + 로그인 UI
+├── render.js             # 렌더링
+├── events.js             # 이벤트 핸들러
+├── drag.js               # 드래그 앤 드롭
+├── modals.js             # 모달 UI (설정, 테마, D-Day 등)
+├── groups-*.js           # 그룹 일정 공유 (core, members, announce, chat)
+├── timetable.js          # 모바일 시간표 탭
+├── deadline.js           # 기한 설정 UI
+├── push.js               # 푸시 알림
+├── utils.js              # 공통 유틸리티
+├── supabase.js           # @supabase/supabase-js UMD 번들 (MIT)
+├── sw.js                 # Service Worker
+├── manifest.json         # PWA 설정
+├── gcal/gcal.js          # Google Calendar 연동
+├── suhaeng/              # 수행평가 관리 서브 앱
+├── electron/             # 데스크톱 앱 래퍼
+├── api/                  # Vercel Serverless Functions
+├── user-states-schema.sql
+├── groups-schema.sql
+├── groups-schema-v2.sql  # 그룹 댓글
+└── .env.example          # 환경변수 목록
+```
 
-이 프로젝트의 소스코드 및 디자인에 대한 모든 권리는 저작자에게 있습니다.
-무단 복사·배포·상업적 이용을 금지합니다.
+---
+
+## 기여하기
+
+버그 제보, 기능 제안, Pull Request 모두 환영합니다. 시작하기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요.
+
+---
+
+## 라이선스
+
+[MIT License](LICENSE) © 2025-2026 colddog09
+
+`supabase.js`는 [supabase-js](https://github.com/supabase/supabase-js)(MIT)의 번들이며, 사용한 외부 라이브러리 목록은 [license.html](license.html)에 있습니다.
+일부 테마 이름에 쓰인 작품명과 캐릭터명은 각 권리자의 상표이며, 이 프로젝트는 해당 권리자와 관련이 없습니다.

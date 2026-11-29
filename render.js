@@ -353,7 +353,7 @@ function renderGcalSidePanel() {
       el.innerHTML = `
         ${timeLabel}
         <span class="gcal-side-event__text">${escHtml(ev.summary)}</span>
-        <button class="btn-gcal-done btn-o${ev.done ? ' active' : ''}" data-gcal-id="${ev.id}" data-date="${dk}" title="완료"><img class="btn-o__img" src="${ev.done?'/image/pompomyes.webp':'/image/pompomno.webp'}" alt=""><span class="btn-o__text">O</span></button>`;
+        <button class="btn-gcal-done btn-o${ev.done ? ' active' : ''}" data-gcal-id="${ev.id}" data-date="${dk}" title="완료"><img class="btn-o__img" src="${ev.done?'/image/o-yes.svg':'/image/o-no.svg'}" alt=""><span class="btn-o__text">O</span></button>`;
 
       // 데스크톱 더블클릭 → 현재 날짜에 추가
       if (currentUser) {
@@ -614,7 +614,7 @@ function renderDayTasks(key) {
       ${linkBadge}
       ${deadlineBadge}
       <div class="sched-item__ox">
-        <button class="btn-o${item.status==='O'?' active':''}" data-date="${key}" data-id="${item.id}" title="완료(O)"><img class="btn-o__img" src="${item.status==='O'?'/image/pompomyes.webp':'/image/pompomno.webp'}" alt=""><span class="btn-o__text">O</span></button>
+        <button class="btn-o${item.status==='O'?' active':''}" data-date="${key}" data-id="${item.id}" title="완료(O)"><img class="btn-o__img" src="${item.status==='O'?'/image/o-yes.svg':'/image/o-no.svg'}" alt=""><span class="btn-o__text">O</span></button>
       </div>`;
     fragment.appendChild(el);
 

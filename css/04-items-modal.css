@@ -141,7 +141,7 @@
   box-shadow: 0 2px 10px rgba(22,163,74,0.35);
 }
 
-/* 스타레일 테마: 폼폼 이미지로 교체 */
+/* 스타레일 테마: O 버튼을 아이콘 이미지로 교체 */
 [data-theme="starrail"] .btn-o {
   width: 36px;
   height: 36px;
