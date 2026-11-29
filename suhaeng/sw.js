@@ -1,8 +1,8 @@
-const CACHE_NAME = 'pwa-cache-v31';
+const CACHE_NAME = 'pwa-cache-v32';
 const urlsToCache = [
   './',
   './index.html',
-  './style.css?v=9',
+  './style.css?v=10',
   './script.js?v=10',
   './manifest.json'
 ];

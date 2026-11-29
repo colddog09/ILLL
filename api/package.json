@@ -1,4 +1,7 @@
 {
+  "name": "o1chu-api",
+  "private": true,
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
